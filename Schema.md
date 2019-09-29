@@ -102,6 +102,7 @@
 * `author_id` references `users`.
 * `contributions` has a polymorphic association.
 * `contributable_id` references `bios` or `annotations`.
+* Each contribution is a proposed edit by one user. `bios` & `annotations` may have multiple contributions from different users.
 
 ## comments
 
