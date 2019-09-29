@@ -17,6 +17,8 @@ Prodigy, a Genius clone, lets users annotate and review the lyrics of their favo
 * Lyrics can have annotations for sections that are selected by contributors.
 * Annotations cannot overlap, but can start and end anywhere in the lyrics.
 * Annotated lyrics have descriptions, which users can edit by submitting suggestions.
+* Annotations have multiple contributors.
+* (Bonus) Edit history is available.
 ### 5. Comments (10/13/2019, 1 day)
 * Users can submit comments to track pages.
 * (Bonus) Comments and contributions may render images if URLs are posted.
