@@ -18,18 +18,27 @@
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key|
-| album_id | integer | not null, indexed, foreign key |
+| album_id | integer | not null, foreign key, indexed |
 | lyrics | text | not null |
 | length | integer | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
+
+## Album
+
+| column name | data type | details |
+|---|---|---|
+| id | integer | not null, primary key|
+| Title | string | not null |
+| Date | datetime | |
+
 
 ## Annotation
 
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key|
-| track_id | integer | not null, indexed |
+| track_id | integer | not null, foreign key, indexed |
 | start_idx | integer | not null |
 | end_idx | integer | not null |
 | body | text | not null |
@@ -41,8 +50,8 @@
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key|
-| user_id | integer | not null, indexed |
-| annotation_id | integer | not null, indexed |
+| user_id | integer | not null, foreign key, indexed |
+| annotation_id | integer | not null, foreign key, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -52,8 +61,8 @@
 |---|---|---|
 | id | integer | not null, primary key|
 | body | text | not null |
-| author_id | integer | not null, indexed |
-| track_id | integer | not null, indexed |
+| author_id | integer | not null, foreign key, indexed |
+| track_id | integer | not null, foreign key, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -63,8 +72,31 @@
 |---|---|---|
 | id | integer | not null, primary key|
 | upvotable_type | string | not null |
-| upvotable_id | integer | not null, indexed |
-| user_id | integer | not null, indexed |
+| upvotable_id | integer | not null, foreign key, indexed |
+| user_id | integer | not null, foreign key, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## Tag (Bonus)
+
+| column name | data type | details |
+|---|---|---|
+| id | integer | not null, primary key|
+| title | string | not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## Tagging (Bonus)
+
+| column name | data type | details |
+|---|---|---|
+| id | integer | not null, primary key|
+| track_id | integer | not null, foreign_key, indexed |
+| tag_id | integer | not null, foreign key, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+
 
 
 
