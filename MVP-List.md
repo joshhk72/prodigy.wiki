@@ -8,6 +8,7 @@ Prodigy, a Genius clone, lets users annotate and review the lyrics of their favo
 * Users have access to a demo account to test the features of the site.
 * Users must sign in before contributing or commenting.
 * (Bonus) Users may follow other users.
+* (Bonus) Users may have profile pictures.
 ### 3. Tracks (10/10/2019, 2 days)
 * Pages for tracks are accessible without signing in.
 * Tracks show and have links for artists (performers, producers, engineers, etc.) and album.
