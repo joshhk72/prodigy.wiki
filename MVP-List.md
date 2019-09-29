@@ -4,6 +4,7 @@ Prodigy, a Genius clone, lets users annotate and review the lyrics of their favo
 ### 1. Hosting on Heroku (10/07/2019)
 ### 2. New account creation, login, and guest/demo login (10/08/2019, 2 days)
 * Users can create an account, sign in, and log out.
+* Users have a profile page.
 * Users have access to a demo account to test the features of the site.
 * Users must sign in before contributing or commenting.
 * (Bonus) Users may follow other users.
