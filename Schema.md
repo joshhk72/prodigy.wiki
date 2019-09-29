@@ -45,8 +45,7 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
-## track_artists (primary artists, featured artists, producers, writers)
-
+## track_artists
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
@@ -55,6 +54,10 @@
 | `ord` | integer | not null |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
+
+* `track_id` references `tracks`.
+* `artist_id` references `artists`.
+* `ord` can be used to differentiate between primary artists, featured artists, producers, writers.
 
 ## annotations
 
@@ -68,7 +71,9 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
-## bios (Polymorphic, for Artist, Album, Song)
+* `track_id` references `tracks`.
+
+## bios
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
@@ -79,17 +84,24 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
-## contributions (Polymorphic, for Bio or Annotation)
+* `bios` has a polymorphic association.
+* `bioable_id` references `artists`, `albums`, or `tracks`.
+
+## contributions
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
-| `user_id` | integer | not null, foreign key, indexed |
+| `author_id` | integer | not null, foreign key, indexed |
 | `contributable_id` | integer | not null, foreign key, indexed |
 | `contributable_type` | string | not null |
 | `body` | text | not null |
 | `approved` | boolean | not null |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
+
+* `author_id` references `users`.
+* `contributions` has a polymorphic association.
+* `contributable_id` references `bios` or `annotations`.
 
 ## comments
 
@@ -102,7 +114,9 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
-## upvotes (Polymorphic, for Comment or Contribution)
+* `author_id` references `users`.
+
+## upvotes
 
 | column name | data type | details |
 |---|---|---|
@@ -112,6 +126,10 @@
 | `user_id` | integer | not null, foreign key, indexed |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
+
+* `upvotes` has a polymorphic association.
+* ``upvotable_id` references `comments` or `contributions`.
+* `user_id` references `users`.
 
 ## tags (Bonus)
 | column name | data type | details |
@@ -130,3 +148,6 @@
 | `tag_id` | integer | not null, foreign key, indexed |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
+
+* `track_id` references `tracks`.
+* `tag_id` references `tags`.
