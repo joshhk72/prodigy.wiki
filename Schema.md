@@ -29,9 +29,30 @@
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key|
-| Title | string | not null |
-| Date | datetime | |
+| title | string | not null |
+| date | datetime | |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
 
+## Artist
+
+| column name | data type | details |
+|---|---|---|
+| id | integer | not null, primary key|
+| name | string | not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## TrackArtists (primary artists, featured artists, producers, writers)
+
+| column name | data type | details |
+|---|---|---|
+| id | integer | not null, primary key|
+| track_id | integer | not null, foreign key, indexed |
+| artist_id | integer | not null, foreign key, indexed |
+| ord | integer | not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
 
 ## Annotation
 
@@ -45,13 +66,27 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Contribution
+## Bio (Polymorphic, for Artist, Album, Song)
+| column name | data type | details |
+|---|---|---|
+| id | integer | not null, primary key|
+| bioable_type | string | not null |
+| bioable_id | integer | not null, foreign key, indexed |
+| type | string | not null |
+| body | text | not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## Contribution (Polymorphic, for Bio or Annotation)
 
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key|
 | user_id | integer | not null, foreign key, indexed |
-| annotation_id | integer | not null, foreign key, indexed |
+| contributable_id | integer | not null, foreign key, indexed |
+| contributable_type | string | not null |
+| body | text | not null |
+| approved | boolean | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -66,7 +101,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Upvote
+## Upvote (Polymorphic, for Comment or Contribution)
 
 | column name | data type | details |
 |---|---|---|
@@ -83,6 +118,7 @@
 |---|---|---|
 | id | integer | not null, primary key|
 | title | string | not null |
+| primary | boolean | not null |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -95,11 +131,5 @@
 | tag_id | integer | not null, foreign key, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
-
-
-
-
-
-
 
 
