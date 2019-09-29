@@ -10,11 +10,14 @@ Prodigy, a Genius clone, lets users annotate and review the lyrics of their favo
 * Pages for tracks are accessible without signing in.
 * Tracks show and have links for artists (performers, producers, engineers, etc.) and album.
 * Tracks have an "About" section and other contributions
-
 ### 4. Annotations
 * Lyrics can have annotations for sections that are selected by contributors.
 * Annotations cannot overlap, but can start and end anywhere in the lyrics.
 * Annotated lyrics have descriptions, which users can edit by submitting suggestions.
-
 ### 5. Comments
 * Users can submit comments
+* (Bonus) Comments and contributions may render images if URLs are posted.
+### 6. Upvotes
+* Users can upvote/downvote comments and contributions.
+* Comments and contributions are ordered by the number of upvotes/downvotes.
+### 7. Production README
