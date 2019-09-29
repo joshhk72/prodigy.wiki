@@ -1,6 +1,6 @@
 # Database Schema
 
-## User
+## users
 
 | column name | data type | details |
 |---|---|---|
@@ -13,7 +13,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Track
+## tracks
 
 | column name | data type | details |
 |---|---|---|
@@ -24,7 +24,9 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Album
+* album_id references albums
+
+## albums
 
 | column name | data type | details |
 |---|---|---|
@@ -34,7 +36,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Artist
+## artists
 
 | column name | data type | details |
 |---|---|---|
@@ -43,7 +45,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## TrackArtists (primary artists, featured artists, producers, writers)
+## track_artists (primary artists, featured artists, producers, writers)
 
 | column name | data type | details |
 |---|---|---|
@@ -54,7 +56,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Annotation
+## annotations
 
 | column name | data type | details |
 |---|---|---|
@@ -66,7 +68,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Bio (Polymorphic, for Artist, Album, Song)
+## bios (Polymorphic, for Artist, Album, Song)
 | column name | data type | details |
 |---|---|---|
 | id | integer | not null, primary key|
@@ -77,7 +79,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Contribution (Polymorphic, for Bio or Annotation)
+## contributions (Polymorphic, for Bio or Annotation)
 
 | column name | data type | details |
 |---|---|---|
@@ -90,7 +92,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Comment
+## comments
 
 | column name | data type | details |
 |---|---|---|
@@ -101,7 +103,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Upvote (Polymorphic, for Comment or Contribution)
+## upvotes (Polymorphic, for Comment or Contribution)
 
 | column name | data type | details |
 |---|---|---|
@@ -112,7 +114,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Tag (Bonus)
+## tags (Bonus)
 
 | column name | data type | details |
 |---|---|---|
@@ -122,7 +124,7 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Tagging (Bonus)
+## taggings (Bonus)
 
 | column name | data type | details |
 |---|---|---|
@@ -131,5 +133,3 @@
 | tag_id | integer | not null, foreign key, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
-
-
