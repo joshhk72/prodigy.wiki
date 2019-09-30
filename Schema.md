@@ -32,9 +32,12 @@
 |---|---|---|
 | `id` | integer | not null, primary key|
 | `title` | string | not null |
+| `artist_id` | integer | not null |
 | `date` | datetime | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
+
+* `artist_id` references `artists`
 
 ## artists
 
