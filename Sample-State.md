@@ -62,3 +62,6 @@
 }
 
 ```
+
+* This is expected to be the sample state of the annotation page for a track.
+* JBuilder is used to select certain attributes from entities in the database.
