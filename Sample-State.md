@@ -1,6 +1,6 @@
 ```javascript
 {
-hello: 'string'
+  hello: 'string'
 }
 
 ```
