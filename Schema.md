@@ -26,6 +26,7 @@
 | `updated_at` | datetime | not null |
 
 * `album_id` references `albums`
+* `length` refers to the length of the lyrics, rather than the duration of the track.
 
 ## albums
 
