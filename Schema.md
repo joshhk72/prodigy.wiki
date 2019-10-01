@@ -91,6 +91,7 @@
 
 * `bios` has a polymorphic association.
 * `bioable_id` references `artists`, `albums`, or `tracks`.
+* `type` of bios for tracks on Genius: "About", "Song Translation", "What have the artists said about the song?".
 
 ## contributions
 | column name | data type | details |
