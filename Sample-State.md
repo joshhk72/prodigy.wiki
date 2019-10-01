@@ -1,7 +1,6 @@
-`
-code
+```javascript
+{
+hello: 'string'
+}
 
-
-
-
-`
+```
