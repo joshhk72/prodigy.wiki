@@ -19,6 +19,7 @@
 |---|---|---|
 | `id` | integer | not null, primary key|
 | `album_id` | integer | not null, foreign key, indexed |
+| `name` | string | not null |
 | `lyrics` | text | not null |
 | `length` | integer | not null |
 | `created_at` | datetime | not null |
