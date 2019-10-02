@@ -34,7 +34,7 @@
 |---|---|---|
 | `id` | integer | not null, primary key|
 | `title` | string | not null |
-| `artist_id` | integer | not null |
+| `artist_id` | integer | not null, indexed |
 | `date` | datetime | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
@@ -122,6 +122,7 @@
 | `updated_at` | datetime | not null |
 
 * `author_id` references `users`.
+* `track_id` references `tracks`.
 
 ## upvotes
 
