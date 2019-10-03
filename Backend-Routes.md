@@ -28,8 +28,16 @@
 * `POST /api/artists` - creates artist
 
 ### **`annotations`** (for tracks only)
-* `
+* `GET /api/tracks/:id/annotations` - returns annotations for a track
+* `GET /api/users/:id/annotations` - returns annotations made by a user
+* `POST /api/annotations` - creates new annotation
+* `PATCH /api/annotations/:id` - edits annotation (counts as a contribution) 
 
 ### **`bios`** (for tracks, artists, albums)
+* `GET /api/tracks/:id/bios` - returns bios for a track
+* `GET /api/albums/:id/bios` - returns bios for an album
+* `GET /api/artists/:id/bios` - returns bios for an artist
+* `GET /api/albums/:id/bios` - returns bios made by a user
+* `POST /api/bios` - creates new bio
 
 ### **`contributions`** (just for user profiles)
