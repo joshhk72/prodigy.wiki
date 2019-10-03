@@ -3,18 +3,18 @@
   entities: {
     tracks: {
       1: { 
-      id: 1,
-      album_id: 1,
-      name: "Song Name",
-      lyrics: "These are lyrics",
-      length: 16
+        id: 1,
+        album_id: 1,
+        name: "Song Name",
+        lyrics: "These are lyrics",
+        length: 16
       },
       2: {
-      id: 2,
-      album_id: 1,
-      name: "Second Song Name",
-      lyrics: "These are more lyrics",
-      length: 21
+        id: 2,
+        album_id: 1,
+        name: "Second Song Name",
+        lyrics: "These are more lyrics",
+        length: 21
       }
     },
     artists: {
