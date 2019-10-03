@@ -1,42 +1,64 @@
 ```javascript
 {
   entities: {
+    users: {
+      1: {
+        id: 1,
+        username: "username1"
+      }
+    },
     tracks: {
       1: { 
         id: 1,
         album_id: 1,
+        artist_id: 1,
         name: "Song Name",
         lyrics: "These are lyrics",
-        length: 16
+        length: 16,
+        annotation_ids: [1, 2],
+        bio_ids: [1, 2]
       },
       2: {
         id: 2,
         album_id: 1,
+        artist_id: 1,i th
         name: "Second Song Name",
         lyrics: "These are more lyrics",
         length: 21
+        annotation_ids: [3, 4]
+        bio_ids: [3, 4]
       }
     },
     artists: {
       1: {
         id: 1,
         name: "Artist 1",
-        ord: 1
+        ord: 1,
+        bio_ids: [5]
       },
       2: {
         id: 2,
         name: "Artist 2",
         ord: 1
+        bio_ids: [6, 7]
       }
     },
+    albums: {
+       1: {
+         id: 1,
+         song_ids: [1, 2, 3]
+       }
+    {
     annotations: {
       1: {
+        id: 1
         start: 0,
         end: 5,
         body: "The word 'These' is significant in some way",
         upvotes: 6
       },
       2: {
+        id: 2
         start: 6,
         end: 9,
         body: "Are are are"
