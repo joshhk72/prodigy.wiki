@@ -40,6 +40,10 @@
 * `GET /api/users/:id/bios` - returns bios made by a user
 * `POST /api/bios` - creates new bio
 
+### **`comments`**
+* `GET /api/tracks/:id/comments` - returns comments for a track
+* `GET /api/users/:id/comments` - returns comments made by a user
+
 ### **`contributions`**
 * `GET /api/users/:id/contributions` - returns contributions (suggestions) made by a user
   * Contributions are generally not viewable for other reasons (other than by mods), but verification of suggestions will likely not be implemented!
