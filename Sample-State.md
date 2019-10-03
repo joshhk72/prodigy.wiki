@@ -11,7 +11,7 @@
       1: { 
         id: 1,
         album_id: 1,
-        artist_id: 1,
+        artist_ids: [1, 3],
         name: "Song Name",
         lyrics: "These are lyrics",
         length: 16,
@@ -21,7 +21,7 @@
       2: {
         id: 2,
         album_id: 1,
-        artist_id: 1,i th
+        artist_ids: [1, 2],
         name: "Second Song Name",
         lyrics: "These are more lyrics",
         length: 21
