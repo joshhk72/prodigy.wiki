@@ -40,4 +40,6 @@
 * `GET /api/albums/:id/bios` - returns bios made by a user
 * `POST /api/bios` - creates new bio
 
-### **`contributions`** (just for user profiles)
+### **`contributions`**
+* `GET /api/users/:id/contributions` - returns contributions (suggestions) made by a user
+  * Contributions are generally not viewable for other reasons (other than by mods), but verification of suggestions will likely not be implemented!
