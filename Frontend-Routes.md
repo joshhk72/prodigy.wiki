@@ -17,7 +17,7 @@ The following routes will render different components in the app
 * `/users/:userId` (While Twitter & Genius use usernames, this route is taken for simplification)
   * `ProfileComponent`
   * `AnnotationIndex`
-  * `ContributionIndex` (called "suggestions on Genius)
+  * `ContributionIndex` (called "suggestions" on Genius)
 * `/new` (Genius easily lets users add songs, but getting verified albums/artists is harder!)
   * `TrackForm`
 * `/tracks/:trackId`
