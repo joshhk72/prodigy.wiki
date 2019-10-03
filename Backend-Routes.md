@@ -37,7 +37,7 @@
 * `GET /api/tracks/:id/bios` - returns bios for a track
 * `GET /api/albums/:id/bios` - returns bios for an album
 * `GET /api/artists/:id/bios` - returns bios for an artist
-* `GET /api/albums/:id/bios` - returns bios made by a user
+* `GET /api/users/:id/bios` - returns bios made by a user
 * `POST /api/bios` - creates new bio
 
 ### **`contributions`**
