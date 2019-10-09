@@ -19,7 +19,7 @@
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
-| `album_id` | integer | not null, foreign key, indexed |
+| `album_id` | integer | foreign key, indexed |
 | `name` | string | not null |
 | `lyrics` | text | not null |
 | `length` | integer | not null |
@@ -28,6 +28,7 @@
 
 * `album_id` references `albums`
 * `length` refers to the length of the lyrics, rather than the duration of the track.
+* There are `tracks` without `albums`.
 
 ## albums
 
