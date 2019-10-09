@@ -35,7 +35,7 @@
 | `id` | integer | not null, primary key|
 | `title` | string | not null |
 | `artist_id` | integer | not null, indexed |
-| `date` | datetime | |
+| `date` | date | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
