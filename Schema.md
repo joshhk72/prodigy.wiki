@@ -20,6 +20,9 @@
 |---|---|---|
 | `id` | integer | not null, primary key|
 | `album_id` | integer | foreign key, indexed |
+| `artist_id` | integer | foreign key, indexed |
+| `image_url` | string | |
+| `youtube_url` | string | |
 | `name` | string | not null |
 | `lyrics` | text | not null |
 | `length` | integer | not null |
@@ -28,6 +31,7 @@
 | `updated_at` | datetime | not null |
 
 * `album_id` references `albums`
+* `artist_id` references `artists`
 * `length` refers to the length of the lyrics, rather than the duration of the track.
 * There are `tracks` without `albums`.
 
@@ -38,6 +42,8 @@
 | `id` | integer | not null, primary key|
 | `title` | string | not null |
 | `artist_id` | integer | not null, indexed |
+| `image_url` | string | |
+| `banner_image_url` | string | |
 | `date` | date | |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
@@ -53,22 +59,43 @@
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
-## track_artists
+## track_features
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
 | `track_id` | integer | not null, foreign key, indexed |
 | `artist_id` | integer | not null, foreign key, indexed |
-| `ord` | integer | not null |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
 * `track_id` references `tracks`.
 * `artist_id` references `artists`.
-* `ord` can be used to differentiate between primary artists, featured artists, producers, writers.
+
+## track_producers
+| column name | data type | details |
+|---|---|---|
+| `id` | integer | not null, primary key|
+| `track_id` | integer | not null, foreign key, indexed |
+| `artist_id` | integer | not null, foreign key, indexed |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+* `track_id` references `tracks`.
+* `artist_id` references `artists`.
+
+## track_writers
+| column name | data type | details |
+|---|---|---|
+| `id` | integer | not null, primary key|
+| `track_id` | integer | not null, foreign key, indexed |
+| `artist_id` | integer | not null, foreign key, indexed |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+* `track_id` references `tracks`.
+* `artist_id` references `artists`.
 
 ## annotations
-
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
@@ -81,37 +108,27 @@
 
 * `track_id` references `tracks`.
 
-## bios
+## questions
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
-| `bioable_type` | string | not null |
-| `bioable_id` | integer | not null, foreign key, indexed |
-| `type` | string | not null |
-| `body` | text | not null |
+| `questionable_type` | string | not null |
+| `questionable_id` | integer | not null, foreign key, indexed |
+| `title` | text | not null |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
-* `bios` has a polymorphic association.
-* `bioable_id` references `artists`, `albums`, or `tracks`.
-* `type` of bios for tracks on Genius: "About", "Song Translation", "What have the artists said about the song?".
+* `questions` has a polymorphic association.
+* `questionable_id` references `artists`, `albums`, or `tracks`.
 
-## contributions
+##answers
 | column name | data type | details |
 |---|---|---|
 | `id` | integer | not null, primary key|
-| `author_id` | integer | not null, foreign key, indexed |
-| `contributable_id` | integer | not null, foreign key, indexed |
-| `contributable_type` | string | not null |
+| `question_id` | integer | not null, foreign key |
 | `body` | text | not null |
-| `approved` | boolean | not null |
-| `created_at` | datetime | not null |
-| `updated_at` | datetime | not null |
 
-* `author_id` references `users`.
-* `contributions` has a polymorphic association.
-* `contributable_id` references `bios` or `annotations`.
-* Each contribution is a proposed edit by one user. `bios` & `annotations` may have multiple contributions from different users.
+* `question_id` references `questions`.
 
 ## comments
 
@@ -135,30 +152,11 @@
 | `upvotable_type` | string | not null |
 | `upvotable_id` | integer | not null, foreign key, indexed |
 | `user_id` | integer | not null, foreign key, indexed |
+| `value` | integer | not null |
 | `created_at` | datetime | not null |
 | `updated_at` | datetime | not null |
 
 * `upvotes` has a polymorphic association.
 * ``upvotable_id` references `comments` or `contributions`.
 * `user_id` references `users`.
-
-## tags (Bonus)
-| column name | data type | details |
-|---|---|---|
-| `id` | integer | not null, primary key|
-| `title` | string | not null |
-| `primary` | boolean | not null |
-| `created_at` | datetime | not null |
-| `updated_at` | datetime | not null |
-
-## taggings (Bonus)
-| column name | data type | details |
-|---|---|---|
-| `id` | integer | not null, primary key|
-| `track_id` | integer | not null, foreign_key, indexed |
-| `tag_id` | integer | not null, foreign key, indexed |
-| `created_at` | datetime | not null |
-| `updated_at` | datetime | not null |
-
-* `track_id` references `tracks`.
-* `tag_id` references `tags`.
+* `value` determines whether the vote is an upvote or downvote.
